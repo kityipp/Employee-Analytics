@@ -1,0 +1,16 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df=pd.read_csv(r'C:\Users\kahki\projects\Employee-Analytics\input\retail_sales_2026.csv')
+print(df.info())
+
+category_profit = df.groupby('category')['profit'].sum().sort_values(ascending=False)
+plt.barh(category_profit.index, category_profit.values, color='skyblue', edgecolor='black')
+plt.xlabel('Total Profit ($)')
+plt.ylabel('Category')
+plt.title('Product Category Profit Leaderboard')
+
+# Invert y-axis to ensure the highest profit is at the top
+plt.gca().invert_yaxis()
+
+plt.show()
